@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel History - SmartTrip AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📜 Travel History</h1>
+
+        <p style="text-align:center; margin-bottom:20px;">
+            View all previously generated travel plans.
+        </p>
+
+        {% if trips %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Destination</th>
+                    <th>Budget</th>
+                    <th>Days</th>
+                    <th>Interest</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for trip in trips %}
+
+                <tr>
+                    <td>{{ trip[0] }}</td>
+                    <td>{{ trip[1] }}</td>
+                    <td>₹{{ trip[2] }}</td>
+                    <td>{{ trip[3] }}</td>
+                    <td>{{ trip[4] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div style="text-align:center; padding:30px;">
+            <h3>No Trips Found</h3>
+            <p>Start planning your first trip.</p>
+        </div>
+
+        {% endif %}
+
+        <div class="button-group">
+
+            <button
+                class="action-btn"
+                onclick="window.location.href='/'">
+                ✈ Plan New Trip
+            </button>
+
+            <button
+                class="action-btn"
+                onclick="window.location.href='/about'">
+                ℹ About Project
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

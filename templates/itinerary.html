@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Travel Plan</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✈ Your Travel Plan</h1>
+
+    <hr><br>
+
+    <p><strong>Destination:</strong> {{ destination }}</p>
+
+    <p><strong>Total Budget:</strong> ₹{{ budget }}</p>
+
+    <p><strong>Daily Budget:</strong> ₹{{ daily_budget }}</p>
+
+    <p><strong>Interest:</strong> {{ interests }}</p>
+
+    <br>
+
+    <h2>📅 Itinerary</h2>
+
+    <ul>
+        {% for item in itinerary %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+
+    <h2>🤖 AI Suggestions</h2>
+
+    <pre>{{ ai_plan }}</pre>
+
+    <br>
+
+    <a href="{{ map_link }}" target="_blank">
+        📍 Open in Google Maps
+    </a>
+
+    <br><br>
+
+    <a href="/">← Plan Another Trip</a>
+
+</div>
+</body>
+</html>

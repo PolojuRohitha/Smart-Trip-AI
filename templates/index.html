@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartTrip AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="hero">
+
+    <h1>🌍 SmartTrip AI</h1>
+
+    <p>
+        Personalized Budget Travel Planner for Students
+    </p>
+
+</div>
+
+<div class="container">
+
+    <h2>Plan Your Dream Trip</h2>
+
+    <form action="/generate" method="POST">
+
+        <label>Destination</label>
+        <input type="text"
+               name="destination"
+               placeholder="e.g. Goa, Hyderabad, Bangalore"
+               required>
+
+        <label>Budget (₹)</label>
+        <input type="number"
+               name="budget"
+               placeholder="e.g. 5000"
+               required>
+
+        <label>Trip Duration (Days)</label>
+        <input type="number"
+               name="days"
+               placeholder="e.g. 3"
+               required>
+
+        <label>Interest Category</label>
+
+        <select name="interests">
+            <option>Adventure</option>
+            <option>Nature</option>
+            <option>Historical</option>
+            <option>Food</option>
+        </select>
+
+        <button type="submit">
+            Generate Smart Itinerary
+        </button>
+
+    </form>
+
+    <div class="links">
+
+        <a href="/history">📜 Travel History</a>
+
+        <a href="/about">ℹ About</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
